@@ -29,6 +29,19 @@ a{color:#1E6B64}
 .ck-legalnav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
 .ck-legalnav a{font-size:13px;padding:8px 16px;border:1px solid #E4DCCB;text-decoration:none;color:#2A2219}
 .ck-legalnav a[aria-current]{background:#1E6B64;border-color:#1E6B64;color:#FFFFFF}
+.ck-menubtn{display:none}
+.ck-btn-mob{display:none!important}
+@media (max-width:760px){
+.ck-menubtn{display:flex;align-items:center;gap:10px;background:none;border:1px solid rgba(248,243,232,0.6);color:#F8F3E8;padding:10px 14px;font:600 11px 'Montserrat',sans-serif;letter-spacing:2px;cursor:pointer}
+.ck-logo{border-right:0!important;padding-right:0!important;font-size:18px!important}
+.ck-nav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:0!important;background:rgba(15,26,24,0.96);border:1px solid rgba(248,243,232,0.2);font-size:13px!important}
+.ck-nav.open{display:flex!important}
+.ck-nav a{display:block;padding:16px 20px!important;border:0!important;border-bottom:1px solid rgba(248,243,232,0.12)!important;text-align:center}
+.ck-nav a:last-child{border-bottom:0!important;background:#1E6B64}
+.ck-about-photo{margin-top:0!important}
+.ck-btn-desk{display:none!important}
+.ck-btn-mob{display:inline-block!important}
+}
 </style>
 </head>
 <body>
@@ -37,8 +50,9 @@ a{color:#1E6B64}
 <img src="images/cynthia-tan-jacket.svg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%">
 <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(15,40,36,0.82)"></div>
 <header style="position:relative;max-width:1240px;margin:0 auto;padding:24px 5%;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-<a href="index.html" style="font-family:'Antic Didone',serif;font-size:22px;letter-spacing:2px;color:#F8F3E8;text-decoration:none;padding-right:20px;border-right:1px solid rgba(248,243,232,0.5)">CYNTHIA KEEL INC.</a>
-<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:11px;letter-spacing:2px;font-weight:500">
+<a class="ck-logo" href="index.html" style="font-family:'Antic Didone',serif;font-size:22px;letter-spacing:2px;color:#F8F3E8;text-decoration:none;padding-right:20px;border-right:1px solid rgba(248,243,232,0.5)">CYNTHIA KEEL INC.</a>
+<button type="button" class="ck-menubtn" aria-expanded="false" aria-controls="ck-nav" onclick="var n=document.getElementById('ck-nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('span').textContent=o?'✕':'☰'"><span aria-hidden="true">&#9776;</span>MENU</button>
+<nav aria-label="Main" id="ck-nav" class="ck-nav" style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:11px;letter-spacing:2px;font-weight:500">
 <a href="about.html" style="color:#F8F3E8;text-decoration:none">ABOUT</a>
 <a href="index.html#services" style="color:#F8F3E8;text-decoration:none">SERVICES</a>
 <a href="index.html#cohort" style="color:#F8F3E8;text-decoration:none">MENTORSHIP</a>
@@ -112,5 +126,6 @@ a{color:#1E6B64}
 </footer>
 </div>
 
+<script>document.querySelectorAll('#ck-nav a').forEach(function(a){a.addEventListener('click',function(){var n=document.getElementById('ck-nav');n.classList.remove('open');var b=document.querySelector('.ck-menubtn');b.setAttribute('aria-expanded','false');b.querySelector('span').textContent='☰';});});</script>
 </body>
 </html>
